@@ -1,0 +1,427 @@
+
+/* ================================
+   交流機能 共通デザイン
+================================ */
+
+#sharePage {
+  padding-bottom: 24px;
+}
+
+#sharePage .share-heading {
+  margin-bottom: 20px;
+}
+
+#sharePage .share-heading h2 {
+  font-size: 24px;
+  margin: 6px 0;
+  color: var(--text);
+}
+
+#sharePage .share-eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+#sharePage .share-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* カテゴリー一覧 */
+
+#sharePage .share-category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+#sharePage .share-category {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: left;
+}
+
+#sharePage .share-category h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+#sharePage .share-category p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 投稿・費用比較カード */
+
+#sharePage .share-section {
+  margin-top: 22px;
+}
+
+#sharePage .share-section-title {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+#sharePage .share-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+#sharePage .share-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ボタン */
+
+#sharePage .share-button {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#sharePage .share-button:active {
+  background: var(--primary-dark);
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 480px) {
+  #sharePage .share-heading h2 {
+    font-size: 21px;
+  }
+
+  #sharePage .share-category-grid {
+    gap: 8px;
+  }
+
+  #sharePage .share-category {
+    padding: 13px 10px;
+  }
+}
+
+/* 選択中のカテゴリー */
+
+#sharePage .share-category {
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+#sharePage .share-category.selected {
+  border: 2px solid var(--primary);
+  background: #eef2ff;
+}
+
+/* ================================
+   交流投稿カード
+================================ */
+
+#sharePostList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#sharePostList .share-post-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 0;
+}
+
+#sharePostList .share-post-category {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+#sharePostList .share-post-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+#sharePostList .share-post-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 14px;
+}
+
+#sharePostList .share-post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+#sharePostList .share-post-author {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#sharePostList .share-post-date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 投稿カテゴリー絞り込み */
+.share-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.share-filter {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.share-filter.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* 交流メニュー */
+.share-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.share-action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 110px;
+  padding: 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.share-action-button span:first-child {
+  font-size: 26px;
+}
+
+.share-action-button:hover {
+  border-color: var(--primary);
+  background: #f5f3ff;
+}
+
+.share-action-button:active {
+  transform: scale(0.97);
+}.share-post-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.share-post-actions button{font-size:12px}.share-post-actions .report-button{color:#b45309}.share-report-dialog{width:min(460px,calc(100% - 28px));border:0;border-radius:18px;padding:22px;box-shadow:0 20px 70px rgba(15,23,42,.28);color:var(--text)}.share-report-dialog::backdrop{background:rgba(15,23,42,.5)}.share-report-dialog h2{margin:0 0 4px}.share-report-dialog p{margin:0 0 16px}.share-report-dialog textarea{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid #d7dbe3;border-radius:10px;resize:vertical}.share-report-dialog .event-form-actions{margin-top:14px}.share-report-dialog .event-form-actions button{flex:1}
+.admin-report-moderation{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.admin-report-moderation button{margin:0}
+.admin-delete-preview{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.admin-delete-preview p{margin:6px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.admin-delete-panel .event-form-actions{justify-content:flex-start}.admin-delete-panel .delete-button{background:#b91c1c;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+
+/* アプリ共通のニュートラルな余白・カード表現に合わせる */
+#sharePage .share-category-grid{gap:14px;margin:20px 0 26px}
+#sharePage .share-category,#sharePage .share-panel,#sharePostList .share-post-card,.share-action-button{border:0;border-radius:18px;box-shadow:0 6px 22px rgba(36,40,37,.04)}
+#sharePage .share-category{padding:18px 16px;background:#f5f6f4}
+#sharePage .share-category.selected{border:0;background:#e8eae7;box-shadow:inset 0 0 0 2px #aeb4ae}
+#sharePage .share-panel{padding:22px;margin-bottom:18px}
+#sharePostList{gap:16px}
+#sharePostList .share-post-card{padding:22px}
+#sharePostList .share-post-category{background:#eceeeb;color:#555c56;border-radius:10px;padding:5px 10px}
+#sharePostList .share-post-footer{border:0;padding-top:0;margin-top:16px;gap:12px;flex-wrap:wrap}
+.share-filter{border:0;background:#f0f1ef;border-radius:12px;padding:9px 15px}
+.share-filter.active{background:#505653;color:#fff}
+.share-filter-list{gap:10px;margin:16px 0 22px}
+.share-action-grid{gap:14px}
+.share-action-button{padding:18px;background:#fff}
+.share-action-button:hover{border:0;background:#f3f4f2}
+.share-post-actions{border:0;padding-top:0}
+.share-report-dialog textarea{border-color:#e0e2de;border-radius:12px}
+.admin-delete-preview{border:0;border-radius:14px;background:#f3f4f2;padding:16px}
+
+/* Community layout */
+#sharePage .community-compose { margin:20px 0 42px; }
+#sharePage .community-compose-button {
+  width:100%; display:flex; align-items:center; gap:14px; padding:18px 22px;
+  border:0; border-radius:20px; background:var(--card); color:var(--text);
+  box-shadow:0 6px 22px rgba(36,40,37,.06); font-size:18px; font-weight:700; text-align:left;
+}
+#sharePage .community-compose-button:hover { background:#f8f9f7; }
+.community-compose-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:#e8ebe6; color:var(--primary); font-size:24px; }
+.community-compose-arrow { margin-left:auto; color:var(--muted); }
+#sharePage .community-feed-heading h2 { margin:3px 0 0; font-size:24px; }
+#sharePage .community-feed .share-filter-list { margin:14px 0 20px; }
+#sharePage .community-comparison { margin-top:34px; }
+#sharePage .community-comparison > summary { cursor:pointer; font-weight:700; color:var(--primary); padding:10px 0; }
+#sharePage .community-comparison .share-panel { margin-top:10px; }
+@media(max-width:650px) {
+  #sharePage .community-compose { margin:12px 0 30px; }
+  #sharePage .community-compose-button { padding:15px 16px; }
+}
+
+
+#sharePage .community-compose-button { display:grid; grid-template-columns:38px minmax(0,1fr) 38px; text-align:center; }
+#sharePage .community-compose-arrow { justify-self:end; margin-left:0; }
+
+/* Community compose button and visible comparison */
+#sharePage .community-compose-button {
+  display:flex; align-items:center; gap:16px; text-align:left; padding:20px 22px;
+  background:linear-gradient(115deg,#414744,#565e58); color:#fff;
+  border:0; border-radius:20px; box-shadow:0 8px 22px rgba(42,48,43,.16);
+  transition:transform .18s, box-shadow .18s;
+}
+#sharePage .community-compose-button:hover { background:linear-gradient(115deg,#414744,#565e58); box-shadow:0 10px 26px rgba(42,48,43,.22); }
+#sharePage .community-compose-button:active { transform:translateY(1px); }
+#sharePage .community-compose-icon { width:46px; height:46px; flex:none; border-radius:14px; background:rgba(255,255,255,.14); color:#fff; }
+.community-compose-icon svg { width:25px; height:25px; }
+.community-compose-copy { display:grid; gap:2px; }
+.community-compose-copy strong { font-size:18px; }
+.community-compose-copy small { color:#e1e6e0; font-size:12px; font-weight:500; }
+#sharePage .community-compose-arrow { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.13); margin-left:auto; flex:none; font-size:17px; }
+#sharePage .community-comparison h2 { font-size:21px; margin:0 0 12px; }
+@media(max-width:650px) {
+  #sharePage .community-compose-button { padding:16px; gap:12px; }
+  .community-compose-copy strong { font-size:16px; }
+}
+
+
+
+/* Post editor fields */
+#sharePostPage #shareTitle,
+#sharePostPage #shareBody {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:8px;
+  padding:15px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#f8f9f7;
+  color:var(--text);
+  font-size:16px;
+  line-height:1.6;
+}
+#sharePostPage #shareTitle { min-height:56px; }
+#sharePostPage #shareBody { min-height:260px; resize:vertical; }
+#sharePostPage #shareTitle:focus,
+#sharePostPage #shareBody:focus {
+  outline:2px solid var(--primary);
+  outline-offset:1px;
+  background:var(--card);
+}
+@media(max-width:650px) {
+  #sharePostPage #shareBody { min-height:220px; }
+}
+
+/* Post editor layout */
+#sharePostPage .post-heading { margin:8px 0 24px; }
+#sharePostPage .post-heading h2 { font-size:27px; letter-spacing:-.025em; margin:0 0 4px; }
+#sharePostPage .post-heading .share-description { margin:5px 0 0; color:var(--muted); font-size:14px; }
+#sharePostPage .post-editor-panel,
+#sharePostPage .post-preview-panel {
+  background:var(--card); border:0; border-radius:20px; padding:26px;
+  box-shadow:0 8px 28px rgba(36,40,37,.045); margin-bottom:22px;
+}
+#sharePostPage .post-panel-title { margin:0 0 18px; font-size:19px; }
+#sharePostPage label { display:block; margin:18px 0 7px; font-size:14px; font-weight:700; }
+#sharePostPage select,
+#sharePostPage input,
+#sharePostPage textarea {
+  display:block; width:100%; box-sizing:border-box; min-height:48px;
+  padding:12px 14px; border:1px solid var(--line); border-radius:12px;
+  background:#f8f9f7; color:var(--text); font:inherit; font-size:16px;
+}
+#sharePostPage select:focus,
+#sharePostPage input:focus,
+#sharePostPage textarea:focus { outline:2px solid var(--primary); outline-offset:1px; background:var(--card); }
+#sharePostPage #shareTitle { min-height:56px; }
+#sharePostPage #shareBody { min-height:260px; resize:vertical; }
+#sharePostPage #shareCostFields {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px;
+  margin:20px 0; padding:18px; background:#f2f4f1; border-radius:16px;
+}
+#sharePostPage #shareCostFields h3 { grid-column:1 / -1; margin:0; font-size:17px; }
+#sharePostPage #shareCostFields label { margin:10px 0 0; }
+#sharePostPage #shareCostFields input,
+#sharePostPage #shareCostFields select { margin-top:7px; background:var(--card); }
+#sharePostPage .post-editor-panel > .share-description,
+#sharePostPage .post-preview-panel .share-description {
+  color:var(--muted); font-size:13px; margin:14px 0;
+}
+#sharePostPage .share-button {
+  display:block; width:100%; padding:13px 16px; border:0; border-radius:12px;
+  background:var(--primary); color:white; font-size:15px; font-weight:700;
+}
+#sharePostPage .share-button:hover { background:var(--primary-dark); }
+#sharePostPage #shareCancelBtn,
+#sharePostPage #shareEditBtn { margin-top:10px; background:#eff1ee; color:var(--text); }
+#sharePostPage .post-preview-panel h3:first-child { margin:0 0 4px; font-size:19px; }
+#sharePostPage #previewTitle { margin:20px 0 5px; font-size:21px; overflow-wrap:anywhere; }
+#sharePostPage #previewCategory { color:var(--muted); font-size:13px; white-space:pre-wrap; }
+#sharePostPage #previewBody { background:#f5f6f4; border-radius:14px; padding:16px; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:650px) {
+  #sharePostPage .post-editor-panel, #sharePostPage .post-preview-panel { padding:18px; }
+  #sharePostPage #shareCostFields { grid-template-columns:1fr; padding:14px; }
+  #sharePostPage #shareBody { min-height:220px; }
+}
+
+
+/* Post confirmation notification */
+.post-confirm-dialog {
+  width:min(420px,calc(100% - 32px)); border:0; border-radius:22px; padding:24px;
+  color:var(--text); background:var(--card); box-shadow:0 18px 60px rgba(30,35,31,.2);
+}
+.post-confirm-dialog::backdrop { background:rgba(30,35,31,.42); }
+.post-confirm-icon {
+  width:36px; height:36px; display:grid; place-items:center; border-radius:12px;
+  background:#e8ebe6; color:var(--primary); font-weight:800; font-size:19px;
+}
+.post-confirm-dialog h2 { font-size:20px; margin:13px 0 5px; }
+.post-confirm-dialog p { font-size:14px; color:var(--muted); margin:0 0 15px; }
+.post-confirm-summary { background:#f2f4f1; border-radius:12px; padding:12px 14px; overflow-wrap:anywhere; }
+.post-confirm-summary small, .post-confirm-summary strong { display:block; }
+.post-confirm-summary small { color:var(--muted); font-size:12px; }
+.post-confirm-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
+.post-confirm-actions button { flex:1; }
+

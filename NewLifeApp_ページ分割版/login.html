@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f1f2f0">
+<title>ログイン | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/auth-theme.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body data-page="authPage">
+<div id="app">
+<section id="authPage" class="login-screen">
+  <div class="auth-card login-card">
+    <header class="auth-intro">
+      <span class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-7h5v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <p class="auth-eyebrow">NEW LIFE SUPPORT</p>
+      <h1 class="login-brand">新生活支援アプリ</h1>
+    </header>
+    <div class="login-content">
+    <h2 id="authTitle" class="login-mode-title">ログイン</h2>
+    <p id="authDescription" class="auth-description">メールアドレスとパスワードを入力してください。</p>
+    <form id="authForm" class="login-form">
+      <div class="login-field">
+        <label for="authEmail">ID <span class="login-label-note">（メールアドレス）</span></label>
+        <input id="authEmail" type="email" autocomplete="username" required>
+      </div>
+      <div id="authPasswordField" class="login-field">
+        <label for="authPassword">パスワード</label>
+        <input id="authPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <button id="authSubmitBtn" class="login-submit" type="submit">ログイン</button>
+    </form>
+    <div id="authLinks" class="login-links">
+      <button id="registerBtn" type="button">新規登録の方はこちら <span aria-hidden="true">→</span></button>
+      <button id="resetPasswordBtn" type="button">パスワードをお忘れの方はこちら <span aria-hidden="true">→</span></button>
+    </div>
+    <button id="backToLoginBtn" class="login-back hidden" type="button">＜ ログインに戻る</button>
+    <p id="authMessage" class="login-message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+    
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

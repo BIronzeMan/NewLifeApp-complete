@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f1f2f0">
+<title>初期設定 | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/auth-theme.css">
+<link rel="stylesheet" href="css/onboarding.css">
+</head>
+<body data-page="onboardingPage">
+<div id="app">
+<section id="onboardingPage" class="setup-screen hidden">
+  <header class="auth-intro setup-intro">
+    <span class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-7h5v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <p class="auth-eyebrow">NEW LIFE SUPPORT</p>
+    <h1>初期設定</h1>
+    <p class="auth-description">あなたに合った新生活の準備を始めましょう。</p>
+  </header>
+  <div class="auth-card setup-card">
+  <ol class="setup-steps" aria-label="初期設定の進行状況">
+    <li data-step="0" class="current" aria-current="step"><span class="setup-circle">1</span><span>情報登録</span></li>
+    <li data-step="1"><span class="setup-circle">2</span><span>初期設定</span></li>
+    <li data-step="2"><span class="setup-circle">3</span><span>確認</span></li>
+    <li data-step="3"><span class="setup-circle">4</span><span>完了</span></li>
+  </ol>
+  <form id="onboardingForm" class="setup-form" novalidate>
+    <div class="setup-panel" data-step="0">
+      <h2 class="setup-sr-only">情報登録</h2>
+      <div class="setup-field">
+        <label for="qName">ニックネーム</label>
+        <input id="qName" type="text" maxlength="30" autocomplete="nickname" required>
+      </div>
+      <fieldset class="setup-field setup-birthday">
+        <legend>生年月日</legend>
+        <div class="setup-date-selects">
+          <select id="qBirthYear" aria-label="生まれた年" required><option value="">年</option></select>
+          <select id="qBirthMonth" aria-label="生まれた月" required><option value="">月</option></select>
+          <select id="qBirthDay" aria-label="生まれた日" required><option value="">日</option></select>
+        </div>
+      </fieldset>
+    </div>
+    <div class="setup-panel hidden" data-step="1">
+      <h2>初期設定</h2>
+      <p class="setup-description">新生活の準備に必要な情報を入力してください。</p>
+      <div class="setup-field"><label for="qMovingDate">引っ越し予定日（未定なら空欄）</label><input id="qMovingDate" type="date"></div>
+      <div class="setup-field"><label for="qCurrentHome">現在の住まい</label><select id="qCurrentHome" required><option value="">選択してください</option><option value="family">実家</option><option value="alone">一人暮らし</option><option value="other">その他</option></select></div>
+      <div class="setup-field"><label for="qProperty">引っ越し先の物件</label><select id="qProperty" required><option value="">選択してください</option><option value="found">もう決まっている</option><option value="looking">まだ探している</option></select></div>
+      <div class="setup-field"><label for="qMunicipality">引っ越し先は現在と同じ市区町村ですか？</label><select id="qMunicipality" required><option value="">選択してください</option><option value="same">同じ</option><option value="different">別の市区町村</option><option value="unknown">まだ未定</option></select></div>
+      <div class="setup-field"><label for="qMyNumber">マイナンバーカード</label><select id="qMyNumber" required><option value="">選択してください</option><option value="yes">持っている</option><option value="no">持っていない</option></select></div>
+      <div class="setup-field"><label for="qVehicle">車・バイク</label><select id="qVehicle" required><option value="">選択してください</option><option value="none">持っていない</option><option value="car">車を持っている</option><option value="bike">バイクを持っている</option><option value="both">両方持っている</option></select></div>
+      <div class="setup-field"><label for="qOccupation">仕事・学校</label><select id="qOccupation" required><option value="">選択してください</option><option value="worker">会社員・アルバイト等</option><option value="student">学生</option><option value="other">その他</option></select></div>
+      <div class="setup-field"><label for="qLiving">一人暮らしですか？</label><select id="qLiving" required><option value="">選択してください</option><option value="alone">一人暮らし</option><option value="family">家族・同居人と暮らす</option></select></div>
+      <div class="setup-field"><label for="qLuggage">荷物の量</label><select id="qLuggage" required><option value="">選択してください</option><option value="small">少ない</option><option value="normal">普通</option><option value="large">多い</option></select></div>
+    </div>
+    <div class="setup-panel hidden" data-step="2">
+      <h2>入力内容の確認</h2>
+      <p class="setup-description">内容を確認してください。変更する場合は各項目の「変更」から戻れます。</p>
+      <div id="setupReview"></div>
+    </div>
+    <div class="setup-panel setup-complete hidden" data-step="3">
+      <h2>情報登録が完了しました</h2>
+      <p class="setup-description">あなたの新生活に合わせた準備を始められます。</p>
+    </div>
+    <div class="setup-actions">
+      <button id="setupBack" class="setup-back hidden" type="button">戻る</button>
+      <button id="setupNext" class="setup-next" type="submit">次へ</button>
+    </div>
+    <p id="setupMessage" class="setup-message" role="status" aria-live="polite"></p>
+  </form>
+  </div>
+</section>
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/onboarding.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>

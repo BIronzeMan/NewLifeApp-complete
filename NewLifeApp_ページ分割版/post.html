@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#505653">
+<title>投稿作成 | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/share.css">
+</head>
+<body data-page="sharePostPage">
+<div id="app">
+<main id="mainApp" class="hidden">
+<div data-app-header></div>
+
+      
+<section id="sharePostPage" class="page main-page">
+
+  <div class="page-heading post-heading">
+    <p class="eyebrow">NEW POST</p>
+    <h2>投稿を作成する</h2>
+    <p class="share-description">
+      新生活で役立った情報や経験を共有しましょう。
+    </p>
+  </div>
+
+  <div class="share-panel post-editor-panel">
+    <h3 class="post-panel-title">投稿情報</h3>
+
+    <label for="shareCategory">投稿カテゴリー</label>
+    <select id="shareCategory">
+      <option value="">カテゴリーを選択してください</option>
+      <option value="cost">新生活にかかった費用</option>
+      <option value="experience">新生活の経験談</option>
+      <option value="saving">節約方法・お得情報</option>
+      <option value="procedure">手続きの体験談</option>
+    </select>
+
+<div id="shareCostFields" class="hidden">
+
+  <h3>費用の詳細</h3>
+
+  <label>
+    地域
+    <select id="shareRegion">
+      <option value="">選択してください</option>
+      <option value="北海道・東北">北海道・東北</option>
+      <option value="関東">関東</option>
+      <option value="中部">中部</option>
+      <option value="近畿">近畿</option>
+      <option value="中国・四国">中国・四国</option>
+      <option value="九州・沖縄">九州・沖縄</option>
+    </select>
+  </label>
+
+  <label>
+    初期費用合計（円）
+    <input id="shareInitialCost" type="number" min="0" max="1000000" placeholder="例：500000">
+  </label>
+
+  <label>
+    家賃（月額・円）
+    <input id="shareMonthlyRent" type="number" min="0" max="300000" placeholder="例：70000">
+  </label>
+
+  <label>
+    管理費・共益費（月額・円）
+    <input id="shareManagementFee" type="number" min="0" max="100000" placeholder="例：5000">
+  </label>
+
+    <label>引っ越し費用（円）<input id="shareMovingCost" type="number" min="0"></label>
+    <label>家具・家電費用（円）<input id="shareFurnitureCost" type="number" min="0"></label>
+    <label>世帯人数<select id="shareHousehold"><option value="">選択しない</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人以上</option></select></label>
+</div>
+<label for="shareTitle">タイトル（30文字以内）</label>
+    <input
+      type="text"
+      id="shareTitle"
+      maxlength="30"
+      placeholder="例：引っ越しにかかった費用"
+    >
+
+    <label for="shareBody">投稿内容（300文字以内）</label>
+    <textarea
+      id="shareBody"
+      maxlength="300"
+      rows="6"
+      placeholder="新生活の経験や役立った情報を書いてください。"
+    ></textarea>
+
+    <p class="share-description">
+      投稿者の名前は公開せず、匿名で表示されます。
+    </p>
+
+    <button type="button" class="share-button" id="sharePreviewBtn">
+      投稿内容を確認する
+    </button>
+
+    <button type="button" class="share-button" id="shareCancelBtn">
+      戻る
+    </button>
+
+  </div>
+
+  <!-- 投稿プレビュー -->
+<div class="share-panel post-preview-panel hidden" id="sharePreviewArea">
+
+  <h3>投稿内容の確認</h3>
+
+  <p class="share-description">
+    以下の内容で投稿します。
+  </p>
+
+  <h3 id="previewTitle"></h3>
+
+  <p id="previewCategory"></p>
+
+  <p id="previewBody"></p>
+
+  <p class="share-description">投稿者：匿名</p>
+
+  <button type="button" class="share-button" id="sharePublishBtn">
+    この内容で投稿する
+  </button>
+
+  <button
+    type="button"
+    class="share-button"
+    id="shareEditBtn"
+  >
+    入力内容を修正する
+  </button>
+
+</div>
+
+  <dialog id="postConfirmDialog" class="post-confirm-dialog" aria-labelledby="postConfirmTitle" aria-describedby="postConfirmDescription">
+    <form method="dialog">
+      <div class="post-confirm-icon" aria-hidden="true">i</div>
+      <h2 id="postConfirmTitle">投稿の最終確認</h2>
+      <p id="postConfirmDescription">この内容で口コミを投稿しますか？投稿者は匿名で表示されます。</p>
+      <div class="post-confirm-summary"><small>タイトル</small><strong id="postConfirmPostTitle"></strong></div>
+      <div class="post-confirm-actions">
+        <button class="secondary" type="submit" value="cancel" autofocus>キャンセル</button>
+        <button class="primary" type="submit" value="confirm" id="postConfirmSubmit">投稿する</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+<div data-app-nav></div>
+</main>
+
+
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/home.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/cost.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/share.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+
+
+
+
