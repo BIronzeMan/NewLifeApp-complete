@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#505653">
+<title>手続き | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/share.css">
+</head>
+<body data-page="taskPage">
+<div id="app">
+<main id="mainApp" class="hidden">
+<div data-app-header></div>
+
+      
+<section id="taskPage" class="page main-page">
+        <div class="section-title procedure-section-heading"><h3>やることリスト</h3><button id="editProfileBtn" class="text-button" type="button">初期設定を変更</button></div>
+        <div class="card">
+          <div class="progress-text" id="taskProgress"></div>
+          <div class="progress-bar"><span id="taskProgressBar"></span></div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+        <div class="card">
+          <h3>自分で追加</h3>
+          <div class="add-row"><input id="taskInput" maxlength="100" placeholder="例：家具を注文する"><button id="addTaskBtn" type="button">追加</button></div>
+          <label>詳細（任意）<textarea id="taskDetailInput" maxlength="1000" rows="3" placeholder="手順やメモを入力"></textarea></label>
+        </div>
+      </section>
+<div data-app-nav></div>
+</main>
+
+
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/home.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/cost.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/share.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#505653">
+<title>ホーム | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/share.css">
+</head>
+<body data-page="homePage">
+<div id="app">
+<main id="mainApp" class="hidden">
+<div data-app-header></div>
+
+      
+<section id="homePage" class="page main-page home-dashboard">
+  <section class="home-countdown">
+    <p class="eyebrow">MOVING DAY</p><h2>引っ越しまで</h2>
+    <strong id="homeCountdown">未設定</strong><p id="homeMovingDate" class="muted"></p>
+    <button class="text-button" data-page="schedulePage">予定を確認する →</button>
+  </section>
+  <button class="home-cost-card" type="button" data-page="costPage">
+    <span><span class="eyebrow">COST</span><span class="home-card-label">初期費用の見積もり</span><strong id="homeCostTotal">0円</strong></span><span class="home-arrow" aria-hidden="true">→</span>
+  </button>
+  <section class="card home-calendar">
+    <div class="home-calendar-heading"><div><p class="eyebrow">CALENDAR</p><h2>カレンダー</h2></div>
+      <div class="home-month-controls"><button id="homePrevMonth" type="button" aria-label="前の月">‹</button><button id="homeNextMonth" type="button" aria-label="次の月">›</button></div>
+    </div>
+    <h3 id="homeCalendarMonth"></h3>
+    <div class="home-calendar-weekdays" aria-hidden="true"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
+    <div id="homeCalendarGrid" class="home-calendar-grid"></div>
+    <button class="text-button home-calendar-link" data-page="schedulePage">予定を追加・編集する →</button>
+  </section>
+</section>
+<div data-app-nav></div>
+</main>
+
+
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/home.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/cost.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/share.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+
+
+
+

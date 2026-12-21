@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#505653">
+<title>交流広場 | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/share.css">
+</head>
+<body data-page="sharePage">
+<div id="app">
+<main id="mainApp" class="hidden">
+<div data-app-header></div>
+
+      
+<section id="sharePage" class="page main-page">
+
+  <div class="community-compose">
+    <button id="shareOpenPostBtn" class="community-compose-button" type="button">
+      <span class="community-compose-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="m10 14 1-4 7-7a2.1 2.1 0 0 1 3 3l-7 7-4 1Z"/></svg>
+      </span>
+      <span class="community-compose-copy"><strong>口コミを投稿する</strong><small>新生活の経験や費用を共有</small></span>
+      <span class="community-compose-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <section class="community-feed" aria-labelledby="communityFeedTitle">
+    <div class="community-feed-heading"><h2 id="communityFeedTitle">投稿一覧</h2></div>
+    <div class="share-filter-list" aria-label="投稿カテゴリー">
+      <button type="button" class="share-filter active" data-filter="all">すべて</button>
+      <button type="button" class="share-filter" data-filter="cost">費用</button>
+      <button type="button" class="share-filter" data-filter="experience">経験談</button>
+      <button type="button" class="share-filter" data-filter="saving">節約</button>
+      <button type="button" class="share-filter" data-filter="procedure">手続き</button>
+    </div>
+    <div id="sharePostList"><div class="share-panel"><p>投稿を読み込んでいます...</p></div></div>
+  </section>
+
+  <section class="community-comparison" aria-labelledby="communityComparisonTitle">
+    <h2 id="communityComparisonTitle">新生活費用の比較</h2>
+    <div class="share-panel">
+      <div id="costCompareSummary" class="cost-summary-grid"></div>
+      <div class="compare-filters">
+        <label>地域<select id="costRegionFilter"><option value="all">すべての地域</option><option>北海道・東北</option><option>関東</option><option>中部</option><option>近畿</option><option>中国・四国</option><option>九州・沖縄</option></select></label>
+        <label>世帯人数<select id="costHouseholdFilter"><option value="all">すべて</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人以上</option></select></label>
+      </div>
+      <div id="costCompareChart" class="cost-chart"></div><p id="costCompareNote" class="muted"></p>
+    </div>
+  </section>
+
+<dialog id="shareReportDialog" class="share-report-dialog">
+  <form id="shareReportForm">
+    <h2>投稿を報告</h2>
+    <p class="muted">報告内容は確認のために運営へ送られます。</p>
+    <input id="shareReportPostId" type="hidden">
+    <label>報告理由<select id="shareReportReason" required><option value="">選択してください</option><option value="misinformation">誤情報・事実と異なる内容</option><option value="spam">宣伝・スパム</option><option value="inappropriate">不適切な内容</option><option value="privacy">個人情報</option><option value="other">その他</option></select></label>
+    <label>補足（任意）<textarea id="shareReportDetails" maxlength="300" rows="3" placeholder="気になる点を記入してください"></textarea></label>
+    <div class="event-form-actions"><button id="shareReportSubmit" class="primary" type="submit">報告を送信</button><button id="shareReportCancel" class="secondary" type="button">キャンセル</button></div>
+  </form>
+</dialog>
+</section>
+<div data-app-nav></div>
+</main>
+
+
+
+
+
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/home.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/cost.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/share.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+
+
+
+
