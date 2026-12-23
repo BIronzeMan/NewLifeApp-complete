@@ -12,10 +12,20 @@ service cloud.firestore {
       allow read, write: if signedIn() && request.auth.uid == userId;
     }
 
+    function validPostNickname() {
+      return signedIn()
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() > 0
+        && request.resource.data.nickname.size() <= 30
+        && request.resource.data.nickname == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.profile.name;
+    }
+
     match /posts/{postId} {
       allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
-      allow update: if (signedIn() && resource.data.userId == request.auth.uid)
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid && validPostNickname();
+      allow update: if (signedIn() && resource.data.userId == request.auth.uid
+          && request.resource.data.userId == resource.data.userId
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["nickname"]) || validPostNickname()))
         || (isAdmin()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "moderatedAt"])
           && request.resource.data.status == "hidden");
@@ -41,5 +51,7 @@ service cloud.firestore {
     }
   }
 }
+
+
 
 

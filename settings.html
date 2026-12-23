@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#505653">
+<title>設定 | 新生活支援アプリ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/share.css">
+</head>
+<body data-page="settingsPage">
+<div id="app">
+<main id="mainApp" class="hidden">
+<div data-app-header></div>
+<section id="settingsPage" class="page main-page settings-page">
+  <div class="settings-heading">
+    <h1>設定</h1>
+    <button type="button" class="settings-close" data-page="homePage" aria-label="ホームに戻る">×</button>
+  </div>
+  <div class="settings-list">
+    <button type="button" id="settingsLogoutBtn" class="settings-row"><span aria-hidden="true">›</span>ログアウト</button>
+    <button type="button" id="settingsResetBtn" class="settings-row"><span aria-hidden="true">›</span>初期登録をやりなおす</button>
+  </div>
+  <dialog id="settingsConfirmDialog" class="post-confirm-dialog" aria-labelledby="settingsConfirmTitle" aria-describedby="settingsConfirmDescription">
+    <div class="post-confirm-icon" aria-hidden="true">?</div>
+    <h2 id="settingsConfirmTitle"></h2>
+    <p id="settingsConfirmDescription"></p>
+    <form method="dialog" class="post-confirm-actions">
+      <button type="submit" class="secondary" value="cancel" autofocus>キャンセル</button>
+      <button type="submit" class="secondary" value="confirm" id="settingsConfirmSubmit">実行する</button>
+    </form>
+  </dialog>
+</section>
+<div data-app-nav></div>
+</main>
+<div id="toast" class="toast" role="status"></div>
+</div>
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/home.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/cost.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/share.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+
+
+

@@ -46,13 +46,10 @@
       <h2>初期設定</h2>
       <p class="setup-description">新生活の準備に必要な情報を入力してください。</p>
       <div class="setup-field"><label for="qMovingDate">引っ越し予定日（未定なら空欄）</label><input id="qMovingDate" type="date"></div>
-      <div class="setup-field"><label for="qCurrentHome">現在の住まい</label><select id="qCurrentHome" required><option value="">選択してください</option><option value="family">実家</option><option value="alone">一人暮らし</option><option value="other">その他</option></select></div>
       <div class="setup-field"><label for="qProperty">引っ越し先の物件</label><select id="qProperty" required><option value="">選択してください</option><option value="found">もう決まっている</option><option value="looking">まだ探している</option></select></div>
       <div class="setup-field"><label for="qMunicipality">引っ越し先は現在と同じ市区町村ですか？</label><select id="qMunicipality" required><option value="">選択してください</option><option value="same">同じ</option><option value="different">別の市区町村</option><option value="unknown">まだ未定</option></select></div>
       <div class="setup-field"><label for="qMyNumber">マイナンバーカード</label><select id="qMyNumber" required><option value="">選択してください</option><option value="yes">持っている</option><option value="no">持っていない</option></select></div>
       <div class="setup-field"><label for="qVehicle">車・バイク</label><select id="qVehicle" required><option value="">選択してください</option><option value="none">持っていない</option><option value="car">車を持っている</option><option value="bike">バイクを持っている</option><option value="both">両方持っている</option></select></div>
-      <div class="setup-field"><label for="qOccupation">仕事・学校</label><select id="qOccupation" required><option value="">選択してください</option><option value="worker">会社員・アルバイト等</option><option value="student">学生</option><option value="other">その他</option></select></div>
-      <div class="setup-field"><label for="qLiving">一人暮らしですか？</label><select id="qLiving" required><option value="">選択してください</option><option value="alone">一人暮らし</option><option value="family">家族・同居人と暮らす</option></select></div>
       <div class="setup-field"><label for="qLuggage">荷物の量</label><select id="qLuggage" required><option value="">選択してください</option><option value="small">少ない</option><option value="normal">普通</option><option value="large">多い</option></select></div>
     </div>
     <div class="setup-panel hidden" data-step="2">
@@ -77,7 +74,13 @@
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script src="js/navigation.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/schedule.js"></script>
 <script src="js/onboarding.js"></script>
 <script type="module" src="firebase.js"></script>
 </body>
 </html>
+
+
+
+

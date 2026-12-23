@@ -21,15 +21,17 @@
           <div class="calendar-toolbar">
             <div class="calendar-navigation"><button id="calendarPrev" class="secondary" type="button" aria-label="前の月">‹</button><button id="calendarTodayBtn" class="secondary" type="button">今日</button><button id="calendarNext" class="secondary" type="button" aria-label="次の月">›</button><h3 id="calendarMonth"></h3></div>
           </div>
+          <div class="calendar-range-legend">
+            <span><i class="range-legend-line"></i>着手目安から期限日まで</span>
+            <span class="muted">期限から予定ごとに着手目安を逆算します。自分で追加した予定は3日前です。</span>
+          </div>
           <div id="calendarWeekdays" class="calendar-weekdays"></div>
           <div id="calendarGrid" class="calendar-grid"></div>
-          <div class="section-title"><h3 id="selectedDateTitle">選択日の予定</h3><button id="addCalendarEventBtn" class="primary" type="button">＋ 予定を追加</button></div>
-          <div id="calendarEventForm" class="calendar-event-form hidden">
-            <label>予定名<input id="calendarEventTitle" maxlength="60"></label>
-            <div class="form-grid"><label>開始日<input id="calendarEventStartDate" type="date"></label><label>終了日<input id="calendarEventEndDate" type="date"></label></div>
-            <label>カテゴリー<select id="calendarEventCategory"><option value="procedure">手続き</option><option value="moving">引っ越し</option><option value="shopping">買い物</option><option value="other">その他</option></select></label>
-            <div class="event-form-actions"><button id="saveCalendarEventBtn" class="primary" type="button">保存</button><button id="cancelCalendarEventBtn" class="secondary" type="button">キャンセル</button></div>
+          <div class="section-title">
+            <h3 id="selectedDateTitle">選択日の予定</h3>
+            <button id="calendarTaskBtn" class="secondary" type="button">手続きで予定を設定</button>
           </div>
+          <p class="muted">手続きタブの期限日と、そこから逆算した着手目安の期間を表示します。</p>
           <div id="calendarEventList"></div>
         </div>
         
@@ -55,6 +57,12 @@
 <script type="module" src="firebase.js"></script>
 </body>
 </html>
+
+
+
+
+
+
 
 
 

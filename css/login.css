@@ -1,83 +1,123 @@
-.login-screen{
-  min-height:100vh;
-  min-height:100svh;
-  display:grid;
-  place-items:center;
-  padding:clamp(20px,5vw,48px) 16px;
+/* ログイン画面とアカウント操作のスタイル */
+
+.login-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px,5vw,48px) 16px;
 }
-.login-card{
-  width:min(100%,460px);
-  padding:clamp(24px,6vw,38px);
+
+.login-card {
+  width: min(100%,460px);
+  padding: clamp(24px,6vw,38px);
 }
-.login-content{
-  padding-top:22px;
-  border-top:1px solid var(--auth-line);
+
+.login-content {
+  padding-top: 22px;
+  border-top: 1px solid var(--auth-line);
 }
-.login-mode-title{
-  margin:0;
-  font-size:21px;
-  line-height:1.4;
-  font-weight:700;
+
+.login-mode-title {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 700;
 }
-.login-form{margin-top:22px}
-.login-field{margin:0 0 18px}
-.login-field label{
-  display:block;
-  margin:0 0 7px;
-  color:var(--auth-ink);
-  font-size:14px;
-  font-weight:650;
+
+.login-form {
+  margin-top: 22px;
 }
-.login-label-note{color:var(--auth-muted);font-size:12px;font-weight:400}
-.login-field input{
-  display:block;
-  width:100%;
-  min-height:48px;
-  margin:0;
-  padding:10px 14px;
-  font:inherit;
+
+.login-field {
+  margin: 0 0 18px;
 }
-.login-submit{
-  display:block;
-  width:100%;
-  margin-top:24px;
-  padding:12px 16px;
-  border:0;
-  border-radius:12px;
-  background:var(--auth-accent);
-  color:#fff;
-  font-weight:700;
+
+.login-field label {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--auth-ink);
+  font-size: 14px;
+  font-weight: 650;
 }
-.login-submit:hover{background:var(--primary-dark)}
-.login-submit:disabled{opacity:.6;cursor:wait}
-.login-links{
-  display:grid;
-  gap:4px;
-  margin-top:22px;
+
+.login-label-note {
+  color: var(--auth-muted);
+  font-size: 12px;
+  font-weight: 400;
 }
-.login-links button,.login-back{
-  border:0;
-  border-radius:10px;
-  background:transparent;
-  color:var(--auth-muted);
-  font-size:13px;
-  font-weight:600;
-  padding:8px 4px;
-  text-align:left;
+
+.login-field input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 14px;
+  font: inherit;
 }
-.login-links button:hover,.login-back:hover{
-  background:var(--auth-soft);
-  color:var(--auth-ink);
+
+.login-submit {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--auth-accent);
+  color: #fff;
+  font-weight: 700;
 }
-.login-links button span{margin-left:3px}
-.login-back{display:block;margin-top:12px}
-.login-message{
-  margin:14px 0 0;
-  padding:10px 12px;
-  border-radius:10px;
-  background:var(--auth-soft);
-  color:var(--auth-ink);
-  font-size:14px;
-  line-height:1.6;
+
+.login-submit:hover {
+  background: var(--primary-dark);
 }
-.login-message:empty{display:none}
+
+.login-submit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.login-links {
+  display: grid;
+  gap: 4px;
+  margin-top: 22px;
+}
+
+.login-links button,.login-back {
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--auth-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 4px;
+  text-align: left;
+}
+
+.login-links button:hover,.login-back:hover {
+  background: var(--auth-soft);
+  color: var(--auth-ink);
+}
+
+.login-links button span {
+  margin-left: 3px;
+}
+
+.login-back {
+  display: block;
+  margin-top: 12px;
+}
+
+.login-message {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--auth-soft);
+  color: var(--auth-ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-message:empty {
+  display: none;
+}

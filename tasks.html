@@ -25,6 +25,8 @@
         <div class="card">
           <h3>自分で追加</h3>
           <div class="add-row"><input id="taskInput" maxlength="100" placeholder="例：家具を注文する"><button id="addTaskBtn" type="button">追加</button></div>
+          <label class="task-date-field">期限日（任意）<input id="taskDateInput" type="date"></label>
+          <p class="task-date-hint">空欄の場合は作業内容と引っ越し日から期限を自動設定します。</p>
           <label>詳細（任意）<textarea id="taskDetailInput" maxlength="1000" rows="3" placeholder="手順やメモを入力"></textarea></label>
         </div>
       </section>
@@ -46,6 +48,18 @@
 <script type="module" src="firebase.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
