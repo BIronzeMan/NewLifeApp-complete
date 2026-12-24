@@ -54,11 +54,12 @@
     </select>
   </label>
 
+  <label class="share-auto-total"><input id="shareAutoInitialCost" type="checkbox" checked> 内訳から初期費用を自動計算する</label>
   <label>
     初期費用合計（円）
-    <input id="shareInitialCost" type="number" min="0" max="1000000" placeholder="例：500000">
+    <input id="shareInitialCost" type="number" min="0" placeholder="内訳から自動計算" readonly>
   </label>
-
+  <p class="muted">家賃・管理費の1か月分と、以下の費用を合算します。合計を直接入力する場合は自動計算を解除してください。</p>
   <label>
     家賃（月額・円）
     <input id="shareMonthlyRent" type="number" min="0" max="300000" placeholder="例：70000">
@@ -71,6 +72,10 @@
 
     <label>引っ越し費用（円）<input id="shareMovingCost" type="number" min="0"></label>
     <label>家具・家電費用（円）<input id="shareFurnitureCost" type="number" min="0"></label>
+    <label>敷金（円）<input id="shareDeposit" type="number" min="0" step="1" placeholder="0"></label>
+    <label>礼金（円）<input id="shareKeyMoney" type="number" min="0" step="1" placeholder="0"></label>
+    <label>仲介手数料（円）<input id="shareBrokerage" type="number" min="0" step="1" placeholder="0"></label>
+    <label>その他初期費用（円）<input id="shareOtherInitialCost" type="number" min="0" step="1" placeholder="保険・保証料など"></label>
     <label>世帯人数<select id="shareHousehold"><option value="">選択しない</option><option value="1">1人</option><option value="2">2人</option><option value="3">3人以上</option></select></label>
 </div>
 <label for="shareTitle">タイトル（30文字以内）</label>

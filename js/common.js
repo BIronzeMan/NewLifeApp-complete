@@ -193,3 +193,8 @@ function vehicleText(v) {
 }
 
 function occupationText(v) { return { worker: "仕事あり",student: "学生",other: "その他" }[v]||"未設定"; }
+
+// 画面共通の日付表記
+function dateKey(date) {
+  return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}

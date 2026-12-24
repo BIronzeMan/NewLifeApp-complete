@@ -66,21 +66,25 @@ function bindOnboarding() {
     const next=document.getElementById("setupNext");
     next.disabled=true;
     const previous=JSON.parse(JSON.stringify(data));
-    const profile=readQuestions();
-    data.profile={ ...(data.profile||{}),...profile };
-    data.movingDate=profile.movingDate||"";
-    syncProfileTasks();
-    initializeMissingTaskDeadlines();
-    const saved=await saveData();
-    next.disabled=false;
-    if(!saved) {
+    try {
+      const profile=readQuestions();
+      data.profile={ ...(data.profile||{}),...profile };
+      data.movingDate=profile.movingDate||"";
+      syncProfileTasks();
+      initializeMissingTaskDeadlines();
+      const saved=await saveData();
+      if(!saved) throw new Error("保存に失敗しました");
+    }
+    catch(error) {
+      console.error("初期登録エラー:",error);
       data=previous;
       const key=getUserStorageKey();
-      if(key) {
-        localStorage.setItem(key,JSON.stringify(data));
-      }
-      document.getElementById("setupMessage").textContent="保存できませんでした。接続を確認して、もう一度お試しください。";
+      if(key) writeLocalAppData(key,data);
+      document.getElementById("setupMessage").textContent="登録できませんでした。接続を確認して、もう一度お試しください。";
       return;
+    }
+    finally {
+      next.disabled=false;
     }
     setupSaved=true;
     showOnboardingStep(3);
@@ -161,8 +165,7 @@ function readQuestions() {
     property: val("qProperty"),
     municipality: val("qMunicipality"),
     myNumber: val("qMyNumber"),
-    vehicle: val("qVehicle"),
-    luggage: val("qLuggage")
+    vehicle: val("qVehicle")
   };
 }
 
@@ -173,8 +176,7 @@ function fillQuestions(p) {
     qProperty: p.property,
     qMunicipality: p.municipality,
     qMyNumber: p.myNumber,
-    qVehicle: p.vehicle,
-    qLuggage: p.luggage
+    qVehicle: p.vehicle
   };
   Object.entries(fields).forEach(([id,value]) => document.getElementById(id).value=value||"");
   const [year,month,day]=(p.birthDate||"").split("-");
@@ -193,7 +195,7 @@ function renderSetupReview() {
       title: "初期設定",step: 1,rows: [["引っ越し予定日",p.movingDate||"未定"],
       ["引っ越し先の物件",selected("qProperty")],["市区町村",selected("qMunicipality")],
       ["マイナンバーカード",selected("qMyNumber")],["車・バイク",selected("qVehicle")],
-      ["荷物の量",selected("qLuggage")]]
+]
     }
   ];
   groups.forEach(group => {

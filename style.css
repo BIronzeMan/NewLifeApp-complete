@@ -1962,3 +1962,43 @@ body[data-page="settingsPage"] #mainApp { padding-bottom: 24px; }
 .settings-row:hover, .settings-close:hover { background: #e1e7e2; }
 .settings-row:focus-visible, .settings-close:focus-visible { outline: 2px solid #527b60; outline-offset: 3px; }
 
+
+
+
+/* 下部タブのアイコン位置を統一 */
+.bottom-nav button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:0; }
+.bottom-nav button > span { display:grid; place-items:center; width:24px; height:24px; line-height:24px; }
+.bottom-nav button > span svg { display:block; width:22px; height:22px; }
+
+/* 引っ越し料金シミュレーション */
+.moving-simulator .form-grid { gap: 16px; }
+.moving-simulator .form-grid label { color: var(--muted); font-size: 14px; font-weight: 600; }
+.moving-simulator select {
+  appearance: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 38px 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f5f6f4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23737872' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center / 18px;
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+}
+.moving-simulator select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.moving-simulator .estimate-box { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; }
+
+.appliance-item .appliance-price-input { width: 105px; height: 38px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: #f5f6f4; color: var(--text); text-align: right; }
+.appliance-price-input:disabled { opacity: .55; }
+.custom-furniture-form { margin: 20px 0 8px; padding: 16px; background: #f5f6f4; border-radius: 16px; }
+.custom-furniture-form h4 { margin: 0 0 12px; }
+.custom-furniture-form button { margin-top: 12px; }
+.custom-furniture-item { flex-wrap: wrap; }
+
+.appliance-price-field, .custom-price-field { display:flex; align-items:center; gap:6px; }
+.appliance-price-field > span, .custom-price-field > span { color:var(--muted); font-size:14px; white-space:nowrap; }
+.custom-price-field input { min-width:0; flex:1; }

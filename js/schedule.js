@@ -2,9 +2,7 @@ let calendarViewDate=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 
 let selectedCalendarDate=dateKey(new Date());
 
-function dateKey(date) {
-  return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
-}
+
 
 function initSchedule() {
   const requested=new URLSearchParams(location.search).get("date");

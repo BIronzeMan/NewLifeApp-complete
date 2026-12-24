@@ -320,6 +320,11 @@ window.createSharePost=async function(postData) {
     managementFee: Number(postData.managementFee||0),
     movingCost: Number(postData.movingCost||0),
     furnitureCost: Number(postData.furnitureCost||0),
+    deposit: Number(postData.deposit||0),
+    keyMoney: Number(postData.keyMoney||0),
+    brokerage: Number(postData.brokerage||0),
+    otherInitialCost: Number(postData.otherInitialCost||0),
+    autoInitialCost: postData.autoInitialCost===true,
     household: postData.household||"",
     status: "published",
     likeCount: 0,
@@ -351,9 +356,25 @@ window.updateSharePost=async function(postId,postData) {
     managementFee: Number(postData.managementFee||0),
     movingCost: Number(postData.movingCost||0),
     furnitureCost: Number(postData.furnitureCost||0),
+    deposit: Number(postData.deposit||0),
+    keyMoney: Number(postData.keyMoney||0),
+    brokerage: Number(postData.brokerage||0),
+    otherInitialCost: Number(postData.otherInitialCost||0),
+    autoInitialCost: postData.autoInitialCost===true,
     household: postData.household||"",
     updatedAt: serverTimestamp()
   });
+};
+
+window.deleteOwnSharePost=async function(postId) {
+  const user=auth.currentUser;
+  if(!user) throw new Error("ログインが必要です。");
+  const postRef=doc(db,"posts",postId);
+  const snapshot=await getDoc(postRef);
+  if(!snapshot.exists()||snapshot.data().userId!==user.uid) {
+    throw new Error("自分の投稿のみ削除できます。");
+  }
+  await deleteDoc(postRef);
 };
 
 window.deleteSharePost=async function(postId,reportId="") {
@@ -439,7 +460,7 @@ window.loadSharePosts=async function() {
     return [];
   }
   try {
-    const postsQuery=query(collection(db,"posts"),where("status","==","published"),orderBy("createdAt","desc"),limit(100));
+    const postsQuery=query(collection(db,"posts"),where("status","==","published"),orderBy("createdAt","desc"));
     const snapshot=await getDocs(postsQuery);
     const posts=snapshot.docs.map(doc => ({
       id: doc.id,

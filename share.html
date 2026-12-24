@@ -23,7 +23,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="m10 14 1-4 7-7a2.1 2.1 0 0 1 3 3l-7 7-4 1Z"/></svg>
       </span>
       <span class="community-compose-copy"><strong>口コミを投稿する</strong><small>新生活の経験や費用を共有</small></span>
-      <span class="community-compose-arrow" aria-hidden="true">→</span>
     </button>
   </div>
 
@@ -51,6 +50,17 @@
     </div>
   </section>
 
+<dialog id="ownPostDeleteDialog" class="post-confirm-dialog" aria-labelledby="ownPostDeleteTitle" aria-describedby="ownPostDeleteDescription">
+  <div class="post-confirm-icon own-delete-icon" aria-hidden="true">!</div>
+  <h2 id="ownPostDeleteTitle">投稿の削除確認</h2>
+  <p id="ownPostDeleteDescription">この投稿を削除しますか？削除すると元に戻せません。</p>
+  <div class="post-confirm-summary"><small>削除する投稿</small><strong id="ownPostDeleteName"></strong></div>
+  <p id="ownPostDeleteError" class="admin-delete-error" role="alert" hidden></p>
+  <div class="post-confirm-actions">
+    <button id="ownPostDeleteCancel" class="secondary" type="button" autofocus>キャンセル</button>
+    <button id="ownPostDeleteSubmit" class="delete-button" type="button">削除する</button>
+  </div>
+</dialog>
 <dialog id="shareReportDialog" class="share-report-dialog">
   <form id="shareReportForm">
     <h2>投稿を報告</h2>

@@ -29,7 +29,7 @@ service cloud.firestore {
         || (isAdmin()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "moderatedAt"])
           && request.resource.data.status == "hidden");
-      allow delete: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
     }
 
     match /reports/{reportId} {

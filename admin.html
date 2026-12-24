@@ -17,11 +17,22 @@
       
 <section id="adminPage" class="page main-page">
   <div class="page-heading"><p class="eyebrow">ADMIN</p><h2>報告管理</h2><p>ユーザーから寄せられた投稿報告を確認し、対応状況を更新します。</p></div>
-  <div id="adminDeletePanel" class="card admin-delete-panel hidden">
-    <div class="section-title"><h3>投稿の削除</h3><span class="badge">管理者操作</span></div>
-    <p class="muted">一覧で選んだ投稿を確認してください。削除すると元に戻せません。</p>
-    <div class="admin-delete-preview"><strong id="adminDeleteTitle"></strong><p id="adminDeleteBody"></p></div>
-    <div class="event-form-actions"><button id="adminConfirmDeleteBtn" class="delete-button" type="button">この投稿を削除</button><button id="adminCancelDeleteBtn" class="secondary" type="button">キャンセル</button></div>
+  <div id="adminDeletePanel" class="card admin-delete-panel hidden" aria-labelledby="adminDeleteHeading">
+    <div class="admin-delete-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+    </div>
+    <h3 id="adminDeleteHeading" tabindex="-1">投稿の削除確認</h3>
+    <p class="admin-delete-description">以下の投稿を削除しますか？削除すると元に戻せません。</p>
+    <div class="admin-delete-preview">
+      <small>削除する投稿</small>
+      <strong id="adminDeleteTitle"></strong>
+      <p id="adminDeleteBody"></p>
+    </div>
+    <p id="adminDeleteError" class="admin-delete-error" role="alert" hidden></p>
+    <div class="admin-delete-actions">
+      <button id="adminCancelDeleteBtn" class="secondary" type="button">キャンセル</button>
+      <button id="adminConfirmDeleteBtn" class="delete-button" type="button">投稿を削除する</button>
+    </div>
   </div>
   <div class="card"><div class="section-title"><h3>報告一覧</h3><button id="refreshReportsBtn" class="secondary" type="button">再読み込み</button></div><div class="admin-filters"><label>対応状況<select id="reportStatusFilter"><option value="open">未対応</option><option value="all">すべて</option><option value="reviewing">確認中</option><option value="resolved">対応済み</option><option value="dismissed">対応不要</option></select></label></div><div id="adminReportList" class="admin-report-list"><p class="muted">報告を読み込んでいます...</p></div></div>
 </section>

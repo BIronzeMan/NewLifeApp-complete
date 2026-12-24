@@ -1,3 +1,4 @@
+
 const routes={
   homePage: "index.html",
   taskPage: "tasks.html",
@@ -140,7 +141,7 @@ function bindShellActions() {
 
 function loadViewDocument(file) {
   if(!viewCache.has(file)) {
-    const request=fetch(file,{ credentials: "same-origin" }).then(response => {
+    const request=fetch(file).then(response => {
       if(!response.ok) {
         throw new Error("画面を読み込めませんでした。");
       }

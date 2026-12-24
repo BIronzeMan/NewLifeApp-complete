@@ -98,7 +98,7 @@ const procedureMaster=[
     desc: "別の市区町村へ引っ越す場合に確認します。",
     condition: d => d.profile.municipality==="different",
     steps: ["現在の自治体の手続き方法を確認する","転出届の提出方法を確認する","必要書類を準備する","転出届を提出する"],
-    url: "https://www.myna.go.jp/"
+    url: "https://myna.go.jp/"
   },
   {
     id: "movein",
@@ -106,7 +106,7 @@ const procedureMaster=[
     desc: "別の市区町村へ引っ越した場合に確認します。",
     condition: d => d.profile.municipality==="different",
     steps: ["新住所の自治体を確認する","必要書類を準備する","役所で転入届の手続きをする","完了をチェックする"],
-    url: "https://www.myna.go.jp/"
+    url: "https://myna.go.jp/"
   },
   {
     id: "movechange",
@@ -114,7 +114,7 @@ const procedureMaster=[
     desc: "同じ市区町村内で住所が変わる場合に確認します。",
     condition: d => d.profile.municipality==="same",
     steps: ["自治体の窓口・オンライン対応を確認する","必要書類を準備する","転居届を提出する","完了をチェックする"],
-    url: "https://www.myna.go.jp/"
+    url: "https://myna.go.jp/"
   },
   {
     id: "mynumber",
@@ -150,7 +150,11 @@ const procedureMaster=[
   },
 ];
 
-function activeProcedures() { return procedureMaster.filter(x => !x.condition||x.condition(data)); }
+function activeProcedures() {
+  const order=new Map(movingTaskCatalog.map((item,index) => [item.id,index]));
+  return procedureMaster.filter(x => !x.condition||x.condition(data))
+    .sort((a,b) => (order.get(a.id)??Infinity)-(order.get(b.id)??Infinity));
+}
 
 // 引っ越し予定日を基準とした推奨日。負の値は引っ越し前、正の値は引っ越し後。
 const procedureSchedule={
@@ -187,11 +191,101 @@ const procedureLeadDays={
 };
 
 
+// 引っ越し予定日を基準とした期限と、やることの詳細。
+const movingTaskCatalog=[
+  {
+    id:"property",title:"引っ越し先の物件を決める",category:"物件・契約・引っ越し準備",offset:-60,lead:14,
+    steps:["希望する家賃・間取り・立地を整理する。","内見を行い、日当たりや収納、周辺環境を確認する。","家具・家電が搬入できるか、玄関や通路の幅も確認する。","契約内容と初期費用を確認して入居を決定する。"],
+    url:"https://www.suumo.jp",reference:"SUUMO"
+  },
+  {
+    id:"cost",title:"引っ越し費用の予算を決める",category:"物件・契約・引っ越し準備",offset:-45,lead:7,
+    steps:["引っ越し業者の料金を調べる。","敷金・礼金・仲介手数料などを確認する。","家具・家電の購入費用を計算する。","引っ越し後の生活費も含めて予算を確保する。"],
+    url:"https://hikkoshi.suumo.jp/oyakudachi/1231.html",reference:"SUUMO 引っ越し準備ガイド"
+  },
+  {
+    id:"moving",title:"引っ越し業者を探す・見積もりを取る",category:"物件・契約・引っ越し準備",offset:-30,lead:7,
+    steps:["複数の引っ越し業者を探す。","荷物の量や移動距離を伝えて見積もりを依頼する。","料金・サービス・希望日の対応状況を比較する。","利用する業者を決定して予約する。"],
+    url:"https://hikkoshi.suumo.jp/",reference:"SUUMO 引越し"
+  },
+  {
+    id:"municipality",title:"引っ越し先の市区町村を確認する",category:"物件・契約・引っ越し準備",offset:-30,lead:7,
+    steps:["新居の住所と郵便番号を確認する。","管轄する市区町村役所を確認する。","転出届・転入届など必要な行政手続きを調べる。","必要書類や窓口の受付時間を確認する。"],
+    url:"https://myna.go.jp/",reference:"マイナポータル"
+  },
+  {
+    id:"gas",title:"ガスの使用開始",category:"ライフライン・住所変更手続き",offset:-14,lead:7,
+    steps:["新居で利用するガス会社を確認する。","使用開始の申し込みを行う。","開栓作業の予約をする。","当日の立ち会いが必要か確認する。申し込みは使用開始日より前に済ませる。"],
+    url:"https://home.tokyo-gas.co.jp/",reference:"東京ガス"
+  },
+  {
+    id:"mail",title:"郵便物の転送届",category:"ライフライン・住所変更手続き",offset:-14,lead:7,
+    steps:["郵便局の転居届を提出する。","旧住所と新住所を登録する。","転送開始日を指定する。","手続きが完了したことを確認する。"],
+    url:"https://www.post.japanpost.jp/service/tenkyo/",reference:"日本郵便 e転居"
+  },
+  {
+    id:"electric",title:"電気の使用開始",category:"ライフライン・住所変更手続き",offset:-7,lead:3,
+    steps:["新居で利用する電力会社を確認する。","電気の使用開始を申し込む。","使用開始日を設定する。","ブレーカーや電気設備の使用方法を確認する。申し込みは使用開始日より前に済ませる。"],
+    url:"https://www.tepco.co.jp/ep/",reference:"東京電力エナジーパートナー"
+  },
+  {
+    id:"water",title:"水道の使用開始",category:"ライフライン・住所変更手続き",offset:-7,lead:3,
+    steps:["新居を管轄する水道局を確認する。","水道の使用開始を申し込む。","使用開始日を設定する。","水漏れや蛇口の状態を確認する。申し込みは使用開始日より前に済ませる。"],
+    url:"https://www.waterworks.metro.tokyo.lg.jp/",reference:"東京都水道局"
+  },
+  {
+    id:"packing",title:"荷造りをする",category:"荷造り・引っ越し当日の準備",offset:-2,lead:3,
+    steps:["使用頻度の低い衣類・本・雑貨から梱包する。","割れ物は新聞紙や緩衝材で保護する。","ダンボールに中身と搬入する部屋を記載する。","すぐ使う日用品は最後に梱包する。"],
+    url:"https://hikkoshi.suumo.jp/oyakudachi/1231.html",reference:"SUUMO 荷造りのコツ"
+  },
+  {
+    id:"dayPrep",title:"引っ越し当日の準備をする",category:"荷造り・引っ越し当日の準備",offset:-1,lead:3,
+    steps:["冷蔵庫の中身を空にして電源を抜く。","洗濯機の水抜きを行う。","貴重品・財布・重要書類を別にまとめる。","ダンボールの個数と荷造りの完了を確認する。","引っ越し業者との最終確認を行う。"],
+    url:"https://hikkoshi.suumo.jp/oyakudachi/1231.html",reference:"SUUMO 引っ越し前日の準備"
+  },
+  {
+    id:"movein",title:"転入届・転居届を提出する",category:"引っ越し後の手続き",offset:14,lead:7,
+    steps:["新住所の市区町村役所で手続きを行う。","必要書類を持参する。","マイナンバーカードの住所変更も行う。実際に住み始めた日からの期限を自治体で確認する。"],
+    url:"https://myna.go.jp/html/moving_oss.html",reference:"マイナポータル"
+  },
+  {
+    id:"movechange",title:"転入届・転居届を提出する",category:"引っ越し後の手続き",offset:14,lead:7,
+    steps:["新住所の市区町村役所で手続きを行う。","必要書類を持参する。","マイナンバーカードの住所変更も行う。実際に住み始めた日からの期限を自治体で確認する。"],
+    url:"https://myna.go.jp/",reference:"マイナポータル"
+  },
+  {
+    id:"bank",title:"銀行・クレジットカードの住所変更",category:"引っ越し後の手続き",offset:7,lead:3,
+    steps:["利用している銀行の登録住所を変更する。","クレジットカードの登録住所を変更する。","保険・携帯電話などの登録住所も確認する。"],
+    url:"",reference:"各金融機関・カード会社の公式サイトを確認してください"
+  },
+  {
+    id:"vehicle",title:"車・バイク関係の住所変更",category:"引っ越し後の手続き",offset:7,lead:3,
+    steps:["運転免許証の住所変更を行う。","自動車・バイクの登録住所を変更する。","必要に応じて車庫証明の手続きを行う。"],
+    url:"https://www.jidoushatouroku-portal.mlit.go.jp/jidousha/kensatoroku/change/index.html",reference:"自動車検査登録"
+  }
+];
+for(const entry of movingTaskCatalog) {
+  let procedure=procedureMaster.find(item => item.id===entry.id);
+  if(!procedure) {
+    procedure={id:entry.id,condition:() => true};
+    procedureMaster.push(procedure);
+  }
+  Object.assign(procedure,entry,{desc:entry.category});
+  procedureSchedule[entry.id]={offset:entry.offset};
+  if(["movein","movechange"].includes(entry.id)) procedureSchedule[entry.id].deadlineOffset=14;
+  procedureLeadDays[entry.id]=entry.lead;
+}
+// 住所変更は引っ越し先との自治体の関係に応じて片方を表示する。
+procedureMaster.find(item => item.id==="movein").condition=d => d.profile.municipality!=="same";
+procedureMaster.find(item => item.id==="movechange").condition=d => d.profile.municipality==="same";
+// 物件探しは初期設定で「まだ探している」を選んだ場合だけ表示する。
+procedureMaster.find(item => item.id==="property").condition=d => d.profile.property==="looking";
+
 // 初期設定から作る項目。手動タスクは同期の対象にしない。
 const profileTaskTemplates = [
   {id:"cost", name:"引っ越し費用を確認する", detail:"荷物量・距離をもとに概算"},
   {id:"propertyInfo", name:"物件情報を登録する", detail:"家賃・敷金・礼金などを登録",
-    condition: p => p.property === "found"},
+    condition: () => false},
   {id:"packing", name:"荷造りをする", detail:"不要なものを整理して梱包",
     detailFor: p => ({small:"少量の荷物を整理して梱包する",normal:"荷物を分類し、使わない物から順に梱包する",large:"荷物が多いため、早めに分類し、箱数を確認しながら梱包する"}[p.luggage] || "不要なものを整理して梱包")},
   {id:"checkMunicipality", name:"引っ越し先の市区町村を確認する", detail:"現在と同じ市区町村か確認し、必要な届出を調べる",
@@ -237,6 +331,7 @@ function syncProfileTasks() {
 }
 
 function isProfileTaskVisible(task, activeIds) {
+  if(task.templateId==="propertyInfo" || task.name==="物件情報を登録する") return false;
   if (task.sourceProcedure) return activeIds.has(task.sourceProcedure);
   const template = profileTaskTemplates.find(t => t.id === task.templateId);
   return !template?.condition || template.condition(data.profile);

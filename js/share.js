@@ -4,6 +4,20 @@ function initShare() {
   // ================================
   let editingSharePostId=null;
   let pendingAdminDeletePost=null;
+  let pendingOwnDeleteId=null;
+  const sharePageSize=5;
+  let sharePage=1, shareFilter="all", sharePosts=[];
+  const shareBreakdownFields=["shareMonthlyRent","shareManagementFee","shareMovingCost","shareFurnitureCost","shareDeposit","shareKeyMoney","shareBrokerage","shareOtherInitialCost"];
+  function updateShareInitialCost() {
+    const total=document.getElementById("shareInitialCost");
+    const auto=document.getElementById("shareAutoInitialCost");
+    if(!total||!auto) return;
+    total.readOnly=auto.checked;
+    if(auto.checked) total.value=shareBreakdownFields.reduce((n,id) => n+Math.max(0,Number(document.getElementById(id)?.value||0)),0);
+  }
+  shareBreakdownFields.forEach(id => document.getElementById(id)?.addEventListener("input",updateShareInitialCost));
+  document.getElementById("shareAutoInitialCost")?.addEventListener("change",updateShareInitialCost);
+  updateShareInitialCost();
   function readSharePostForm() {
     return {
       category: document.getElementById("shareCategory").value,
@@ -15,6 +29,11 @@ function initShare() {
       managementFee: Number(document.getElementById("shareManagementFee").value||0),
       movingCost: Number(document.getElementById("shareMovingCost").value||0),
       furnitureCost: Number(document.getElementById("shareFurnitureCost").value||0),
+      deposit: Number(document.getElementById("shareDeposit").value||0),
+      keyMoney: Number(document.getElementById("shareKeyMoney").value||0),
+      brokerage: Number(document.getElementById("shareBrokerage").value||0),
+      otherInitialCost: Number(document.getElementById("shareOtherInitialCost").value||0),
+      autoInitialCost: document.getElementById("shareAutoInitialCost").checked,
       household: document.getElementById("shareHousehold").value
     };
   }
@@ -24,7 +43,9 @@ function initShare() {
     document.getElementById("shareCategory").value="";
     document.getElementById("shareTitle").value="";
     document.getElementById("shareBody").value="";
-    ["shareInitialCost","shareMonthlyRent","shareManagementFee","shareMovingCost","shareFurnitureCost"].forEach(id => document.getElementById(id).value="");
+    ["shareInitialCost",...shareBreakdownFields].forEach(id => document.getElementById(id).value="");
+    document.getElementById("shareAutoInitialCost").checked=true;
+    updateShareInitialCost();
     document.getElementById("shareRegion").value="";
     document.getElementById("shareHousehold").value="";
     document.getElementById("sharePublishBtn").textContent="この内容で投稿する";
@@ -61,6 +82,7 @@ function initShare() {
   // 投稿内容のプレビュー
   // ================================
   document.getElementById("sharePreviewBtn")?.addEventListener("click",() => {
+    updateShareInitialCost();
     const { category,title,body }=readSharePostForm();
     // 入力チェック
     if(!category) {
@@ -74,6 +96,12 @@ function initShare() {
     if(!body) {
       alert("投稿内容を入力してください。");
       return;
+    }
+    if(category==="cost") {
+      for(const id of ["shareInitialCost",...shareBreakdownFields]) {
+        const field=document.getElementById(id);
+        if(!field.checkValidity()) { field.reportValidity(); return; }
+      }
     }
     if(category==="cost"&&(!document.getElementById("shareRegion").value||Number(document.getElementById("shareInitialCost").value)<=0)) {
       alert("費用比較のため、地域と初期費用合計を入力してください。");
@@ -200,14 +228,23 @@ function initShare() {
     if(!postList.isConnected) {
       return;
     }
+    sharePosts=posts;
     window.shareCostPosts=posts.filter(post => post.category==="cost"&&Number(post.initialCost)>0);
     renderCostComparison();
+    renderSharePostPage();
+  };
+  function renderSharePostPage() {
+    const postList=document.getElementById("sharePostList");
+    if(!postList) return;
+    const posts=sharePosts.filter(post => shareFilter==="all" || post.category===shareFilter);
+    const pageCount=Math.max(1,Math.ceil(posts.length/sharePageSize));
+    sharePage=Math.min(sharePage,pageCount);
     postList.replaceChildren();
     if(posts.length===0) {
       const emptyPanel=document.createElement("div");
       emptyPanel.className="share-panel";
       const message=document.createElement("p");
-      message.textContent="まだ投稿はありません。";
+      message.textContent=shareFilter==="all"?"まだ投稿はありません。":"このカテゴリーの投稿はありません。";
       emptyPanel.appendChild(message);
       postList.appendChild(emptyPanel);
       return;
@@ -218,7 +255,7 @@ function initShare() {
       saving: "節約方法・お得情報",
       procedure: "手続きの体験談"
     };
-    posts.forEach(post => {
+    posts.slice((sharePage-1)*sharePageSize,sharePage*sharePageSize).forEach(post => {
       const card=document.createElement("div");
       card.className="share-post-card";
       card.dataset.category=post.category;
@@ -272,6 +309,21 @@ function initShare() {
         editButton.addEventListener("click",() => beginEditSharePost(post));
         actions.appendChild(editButton);
       }
+      if(isOwner&&!isAdmin) {
+        const ownDelete=document.createElement("button");
+        ownDelete.type="button";
+        ownDelete.className="delete-button";
+        ownDelete.textContent="削除";
+        ownDelete.addEventListener("click",() => {
+          pendingOwnDeleteId=post.id;
+          document.getElementById("ownPostDeleteName").textContent=post.title||"（タイトルなし）";
+          const error=document.getElementById("ownPostDeleteError");
+          error.hidden=true;
+          error.textContent="";
+          document.getElementById("ownPostDeleteDialog").showModal();
+        });
+        actions.appendChild(ownDelete);
+      }
       if(isAdmin) {
         const deleteButton=document.createElement("button");
         deleteButton.type="button";
@@ -301,7 +353,58 @@ function initShare() {
       }
       postList.appendChild(card);
     });
-  };
+    if(pageCount>1) {
+      const pager=document.createElement("nav");
+      pager.className="share-pagination";
+      pager.setAttribute("aria-label","口コミ一覧のページ切り替え");
+      const range=document.createElement("span");
+      range.className="share-pagination-range";
+      range.textContent=((sharePage-1)*sharePageSize+1)+"〜"+Math.min(sharePage*sharePageSize,posts.length)+"件 / 全"+posts.length+"件";
+      pager.appendChild(range);
+      const controls=document.createElement("div");
+      controls.className="share-pagination-controls";
+      const addButton=(label,page,kind,disabled=false) => {
+        const button=document.createElement("button");
+        button.type="button";
+        button.className="share-page-button share-page-"+kind;
+        button.textContent=label;
+        button.disabled=disabled;
+        if(kind==="number") {
+          button.setAttribute("aria-label",page+"ページ");
+          if(page===sharePage) button.setAttribute("aria-current","page");
+        }
+        else button.setAttribute("aria-label",kind==="previous"?"前のページ":"次のページ");
+        button.addEventListener("click",() => {
+          if(page===sharePage) return;
+          sharePage=page;
+          renderSharePostPage();
+          document.querySelector(".share-pagination [aria-current='page']")?.focus({preventScroll:true});
+          document.getElementById("communityFeedTitle")?.scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        controls.appendChild(button);
+      };
+      addButton("‹ 前へ",sharePage-1,"previous",sharePage===1);
+      const visible=new Set([1,pageCount,sharePage-1,sharePage,sharePage+1]);
+      if(pageCount<=7) for(let p=1;p<=pageCount;p++) visible.add(p);
+      const pages=[...visible].filter(p=>p>=1&&p<=pageCount).sort((a,b)=>a-b);
+      let previous=0;
+      for(const page of pages) {
+        if(previous&&page-previous===2) addButton(previous+1,previous+1,"number");
+        else if(previous&&page-previous>2) {
+          const dots=document.createElement("span");
+          dots.className="share-page-gap";
+          dots.textContent="…";
+          dots.setAttribute("aria-hidden","true");
+          controls.appendChild(dots);
+        }
+        addButton(page,page,"number");
+        previous=page;
+      }
+      addButton("次へ ›",sharePage+1,"next",sharePage===pageCount);
+      pager.appendChild(controls);
+      postList.appendChild(pager);
+    }
+  }
   function beginEditSharePost(post) {
     sessionStorage.setItem("newLifeEditPost",JSON.stringify(post));
     showPage("sharePostPage","?edit=1");
@@ -325,9 +428,15 @@ function initShare() {
         shareManagementFee: "managementFee",
         shareMovingCost: "movingCost",
         shareFurnitureCost: "furnitureCost",
+        shareDeposit: "deposit",
+        shareKeyMoney: "keyMoney",
+        shareBrokerage: "brokerage",
+        shareOtherInitialCost: "otherInitialCost",
         shareHousehold: "household"
       };
       Object.entries(fields).forEach(([id,key]) => document.getElementById(id).value=post[key]??"");
+      document.getElementById("shareAutoInitialCost").checked=post.autoInitialCost===true;
+      updateShareInitialCost();
       document.getElementById("shareCostFields").classList.toggle("hidden",post.category!=="cost");
       document.getElementById("sharePublishBtn").textContent="変更を保存する";
     }
@@ -340,8 +449,43 @@ function initShare() {
       document.getElementById("adminDeleteTitle").textContent=pendingAdminDeletePost.title||"（タイトルなし）";
       document.getElementById("adminDeleteBody").textContent=pendingAdminDeletePost.body||"";
       document.getElementById("adminDeletePanel").classList.remove("hidden");
+      const error=document.getElementById("adminDeleteError");
+      if(error) { error.hidden=true; error.textContent=""; }
+      document.getElementById("adminDeleteHeading")?.focus();
     }
   }
+  const ownDeleteDialog=document.getElementById("ownPostDeleteDialog");
+  const ownDeleteSubmit=document.getElementById("ownPostDeleteSubmit");
+  const ownDeleteCancel=document.getElementById("ownPostDeleteCancel");
+  ownDeleteCancel?.addEventListener("click",() => ownDeleteDialog.close());
+  ownDeleteDialog?.addEventListener("cancel",event => {
+    if(ownDeleteSubmit.disabled) event.preventDefault();
+  });
+  ownDeleteDialog?.addEventListener("close",() => { pendingOwnDeleteId=null; });
+  ownDeleteSubmit?.addEventListener("click",async () => {
+    if(!pendingOwnDeleteId) return;
+    const error=document.getElementById("ownPostDeleteError");
+    ownDeleteSubmit.disabled=true;
+    ownDeleteCancel.disabled=true;
+    ownDeleteSubmit.textContent="削除中...";
+    error.hidden=true;
+    try {
+      await window.deleteOwnSharePost(pendingOwnDeleteId);
+      ownDeleteDialog.close();
+      toast("投稿を削除しました");
+      await window.renderSharePosts();
+    }
+    catch(err) {
+      console.error("投稿削除エラー:",err);
+      error.textContent="投稿を削除できませんでした。時間をおいて再度お試しください。";
+      error.hidden=false;
+    }
+    finally {
+      ownDeleteSubmit.disabled=false;
+      ownDeleteCancel.disabled=false;
+      ownDeleteSubmit.textContent="削除する";
+    }
+  });
   document.getElementById("shareReportCancel")?.addEventListener("click",() => document.getElementById("shareReportDialog").close());
   document.getElementById("shareReportForm")?.addEventListener("submit",async (event) => {
     event.preventDefault();
@@ -471,7 +615,8 @@ function initShare() {
             }
             catch(error) {
               console.error("投稿削除エラー:",error);
-              alert("投稿を削除できませんでした。管理者権限とFirestoreルールを確認してください。");
+              const message=document.getElementById("adminDeleteError");
+      if(message) { message.textContent="投稿を削除できませんでした。時間をおいて再度お試しください。"; message.hidden=false; }
               deleteButton.disabled=false;
             }
           });
@@ -592,16 +737,9 @@ function initShare() {
         item.classList.remove("active");
       });
       button.classList.add("active");
-      // 投稿カードの表示を切り替える
-      document.querySelectorAll(".share-post-card").forEach(card => {
-        if(selectedFilter==="all"||
-          card.dataset.category===selectedFilter) {
-          card.style.display="";
-        }
-        else {
-          card.style.display="none";
-        }
-      });
+      shareFilter=selectedFilter;
+      sharePage=1;
+      renderSharePostPage();
     });
   });
   // 投稿作成画面を開く

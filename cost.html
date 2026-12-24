@@ -22,7 +22,7 @@
         </div>
 
         <div class="card">
-          <div class="section-title"><h3>🏠 引っ越し先の物件</h3><span class="badge">ユーザー登録</span></div>
+          <div class="section-title"><h3>引っ越し先の物件</h3></div>
           <p class="muted">あなたが見つけた物件の情報を登録してください。</p>
           <div class="form-grid">
             <label>物件名<input id="propertyName" placeholder="例：○○マンション"></label>
@@ -36,26 +36,33 @@
           <button id="savePropertyBtn" class="primary full">物件情報を保存</button>
         </div>
 
-        <div class="card">
-          <div class="section-title"><h3>🚚 引っ越し費用</h3><span class="badge">概算</span></div>
+        <div class="card moving-simulator">
+          <div class="section-title"><h3>引っ越し料金</h3></div>
           <div class="form-grid">
-            <label>人数
-              <select id="people"><option value="1">1人</option><option value="2">2人</option><option value="3">3人以上</option></select>
-            </label>
-            <label>荷物量
-              <select id="luggage"><option value="small">少ない</option><option value="normal">普通</option><option value="large">多い</option></select>
-            </label>
-            <label>距離
-              <select id="distance"><option value="short">近距離</option><option value="middle">中距離</option><option value="long">長距離</option></select>
-            </label>
+            <label>引っ越し時期<select id="movingSeason"><option value="auto">予定日から自動判定</option><option value="busy">繁忙期（2〜4月）</option><option value="normal">通常期（5〜1月）</option></select></label>
+            <label>引っ越し先までの距離<select id="movingDistance"><option value="d15">15km未満</option><option value="d50">15〜50km未満</option><option value="d200">50〜200km未満</option><option value="d500">200〜500km未満</option><option value="dLong">500km以上</option></select></label>
+            <label>人数・荷物量<select id="movingHousehold"><option value="singleSmall">1人・荷物少なめ</option><option value="singleLarge">1人・荷物多め</option><option value="two">2人</option><option value="three">3人</option><option value="four">4人</option><option value="five">5人以上</option></select></label>
           </div>
-          <div class="estimate-box"><span>引っ越し費用の目安</span><strong id="movingResult">30,000円</strong></div>
+          <div class="estimate-box"><strong id="movingResult" aria-live="polite">0円</strong></div>
+          <p id="movingSeasonNote" class="muted"></p>
+          <p class="muted">SUUMO引越しの掲載相場を参照しています。実際の料金は業者・日程・作業内容によって変わります。</p>
+          <a class="procedure-link" href="https://hikkoshi.suumo.jp/soba/" target="_blank" rel="noopener noreferrer">相場の出典を見る →</a>
         </div>
 
         <div class="card">
-          <div class="section-title"><h3>🛋️ 家具・家電</h3><span class="badge">相場データ</span></div>
-          <p class="muted">現在は目安価格を登録。将来的にDBの相場データへ置き換えられる構成です。</p>
+          <div class="section-title"><h3>家具・家電</h3></div>
+          <p class="muted">新品購入を想定した初期目安です。チェックした品目の金額を購入予定額に変更できます。</p>
+          <p class="muted"><a class="procedure-link" href="https://suumo.jp/article/oyakudachi/oyaku/chintai/fr_single/hitorigurashi_shokihiyou/" target="_blank" rel="noopener noreferrer">家具・家電の価格目安を確認 →</a></p>
           <div id="applianceList" class="appliance-list"></div>
+          <form id="customFurnitureForm" class="custom-furniture-form">
+            <h4>購入予定の家具・家電を追加</h4>
+            <div class="form-grid">
+              <label>品目名<input id="customFurnitureName" maxlength="60" required placeholder="例：ソファ"></label>
+              <label>購入予定額<span class="custom-price-field"><input id="customFurniturePrice" type="number" min="0" step="1" required placeholder="15000"><span>円</span></span></label>
+            </div>
+            <button type="submit" class="secondary">品目を追加</button>
+          </form>
+          <div id="customFurnitureList"></div>
           <div class="estimate-box"><span>家具・家電合計</span><strong id="furnitureResult">0円</strong></div>
         </div>
 
