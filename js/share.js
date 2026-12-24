@@ -10,13 +10,11 @@ function initShare() {
   const shareBreakdownFields=["shareMonthlyRent","shareManagementFee","shareMovingCost","shareFurnitureCost","shareDeposit","shareKeyMoney","shareBrokerage","shareOtherInitialCost"];
   function updateShareInitialCost() {
     const total=document.getElementById("shareInitialCost");
-    const auto=document.getElementById("shareAutoInitialCost");
-    if(!total||!auto) return;
-    total.readOnly=auto.checked;
-    if(auto.checked) total.value=shareBreakdownFields.reduce((n,id) => n+Math.max(0,Number(document.getElementById(id)?.value||0)),0);
+    if(!total) return;
+    total.readOnly=true;
+    total.value=shareBreakdownFields.reduce((n,id) => n+Math.max(0,Number(document.getElementById(id)?.value||0)),0);
   }
   shareBreakdownFields.forEach(id => document.getElementById(id)?.addEventListener("input",updateShareInitialCost));
-  document.getElementById("shareAutoInitialCost")?.addEventListener("change",updateShareInitialCost);
   updateShareInitialCost();
   function readSharePostForm() {
     return {
@@ -33,7 +31,7 @@ function initShare() {
       keyMoney: Number(document.getElementById("shareKeyMoney").value||0),
       brokerage: Number(document.getElementById("shareBrokerage").value||0),
       otherInitialCost: Number(document.getElementById("shareOtherInitialCost").value||0),
-      autoInitialCost: document.getElementById("shareAutoInitialCost").checked,
+      autoInitialCost: true,
       household: document.getElementById("shareHousehold").value
     };
   }
@@ -44,7 +42,6 @@ function initShare() {
     document.getElementById("shareTitle").value="";
     document.getElementById("shareBody").value="";
     ["shareInitialCost",...shareBreakdownFields].forEach(id => document.getElementById(id).value="");
-    document.getElementById("shareAutoInitialCost").checked=true;
     updateShareInitialCost();
     document.getElementById("shareRegion").value="";
     document.getElementById("shareHousehold").value="";
@@ -435,8 +432,26 @@ function initShare() {
         shareHousehold: "household"
       };
       Object.entries(fields).forEach(([id,key]) => document.getElementById(id).value=post[key]??"");
-      document.getElementById("shareAutoInitialCost").checked=post.autoInitialCost===true;
       updateShareInitialCost();
+      const notice=document.getElementById("shareLegacyCostNotice");
+      if(notice) {
+        notice.hidden=true;
+        if(post.category==="cost"&&post.autoInitialCost!==true) {
+          const previous=Number(post.initialCost||0);
+          const calculated=Number(document.getElementById("shareInitialCost").value);
+          if(previous>calculated) {
+            const other=document.getElementById("shareOtherInitialCost");
+            other.value=Number(other.value||0)+(previous-calculated);
+            updateShareInitialCost();
+            notice.textContent="以前の合計との差額を「その他初期費用」に反映しました。内訳を確認してください。";
+            notice.hidden=false;
+          }
+          else if(previous!==calculated) {
+            notice.textContent="以前の合計と内訳に差があります。保存前に金額を確認してください。";
+            notice.hidden=false;
+          }
+        }
+      }
       document.getElementById("shareCostFields").classList.toggle("hidden",post.category!=="cost");
       document.getElementById("sharePublishBtn").textContent="変更を保存する";
     }

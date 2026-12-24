@@ -930,3 +930,11 @@
 .share-auto-total { display:flex; align-items:center; gap:8px; }
 .share-auto-total input { width:18px; height:18px; }
 #shareInitialCost[readonly] { background:#eef0ed; color:var(--primary); font-weight:700; }
+
+.share-total-summary { margin:20px 0 8px; padding:18px 16px; border-radius:16px; background:#eef0ed; text-align:center; }
+.share-total-summary > label { display:block; color:var(--muted); font-size:14px; font-weight:600; }
+.share-total-amount { display:flex; align-items:baseline; justify-content:center; gap:4px; color:var(--primary); }
+.share-total-amount input { width:min(12ch,75%); border:0; background:transparent; padding:4px 0; color:inherit; font-size:clamp(24px,5vw,34px); font-weight:700; text-align:right; appearance:textfield; }
+.share-total-amount input::-webkit-inner-spin-button, .share-total-amount input::-webkit-outer-spin-button { appearance:none; margin:0; }
+.share-total-amount span { font-weight:700; }
+.share-total-summary .muted { margin:8px 0 0; font-size:13px; }
