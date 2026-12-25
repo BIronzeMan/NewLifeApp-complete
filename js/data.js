@@ -196,7 +196,7 @@ const movingTaskCatalog=[
   {
     id:"property",title:"引っ越し先の物件を決める",category:"物件・契約・引っ越し準備",offset:-60,lead:14,
     steps:["希望する家賃・間取り・立地を整理する。","内見を行い、日当たりや収納、周辺環境を確認する。","家具・家電が搬入できるか、玄関や通路の幅も確認する。","契約内容と初期費用を確認して入居を決定する。"],
-    url:"https://www.suumo.jp",reference:"SUUMO"
+    url:"https://suumo.jp",reference:"SUUMO"
   },
   {
     id:"cost",title:"引っ越し費用の予算を決める",category:"物件・契約・引っ越し準備",offset:-45,lead:7,
